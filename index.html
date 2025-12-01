@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF-Zero | Free Secure PDF Tools</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- PDF-Lib for processing -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <!-- Download.js for saving files -->
+    <script src="https://unpkg.com/downloadjs@1.4.7/download.min.js"></script>
+    <!-- Mammoth.js for Word to HTML -->
+    <script src="https://unpkg.com/mammoth@1.4.21/mammoth.browser.min.js"></script>
+    <!-- html2pdf.js for HTML to PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- Signature Pad -->
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.0.0/dist/signature_pad.umd.min.js"></script>
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">PDF<span class="highlight">Zero</span></div>
+        <div class="nav-links">
+            <a href="#" class="active">Tools</a>
+            <a href="#">About</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="hero">
+            <h1>Your PDF Tools, <span class="gradient-text">100% Private</span></h1>
+            <p class="subtitle">Process files directly in your browser. No servers, no uploads, zero cost.</p>
+        </header>
+
+        <div id="tools-grid" class="tools-grid">
+            <!-- Tool Card: Merge -->
+            <div class="tool-card" onclick="selectTool('merge')">
+                <div class="icon">🔗</div>
+                <h3>Merge PDF</h3>
+                <p>Combine multiple PDFs into one document.</p>
+            </div>
+            <!-- Tool Card: Split (Placeholder) -->
+            <div class="tool-card" onclick="selectTool('split')">
+                <div class="icon">✂️</div>
+                <h3>Split PDF</h3>
+                <p>Extract pages from your PDF files.</p>
+            </div>
+            <!-- Tool Card: Word to PDF -->
+            <div class="tool-card" onclick="selectTool('word2pdf')">
+                <div class="icon">📝</div>
+                <h3>Word to PDF</h3>
+                <p>Convert DOCX to PDF instantly.</p>
+            </div>
+            <!-- Tool Card: Sign PDF -->
+            <div class="tool-card" onclick="selectTool('sign')">
+                <div class="icon">✍️</div>
+                <h3>Sign PDF</h3>
+                <p>Add your signature to any PDF.</p>
+            </div>
+        </div>
+
+        <!-- Workspace Area (Hidden by default) -->
+        <section id="workspace" class="workspace hidden">
+            <button class="back-btn" onclick="showHome()">← Back to Tools</button>
+            <h2 id="current-tool-title">Merge PDFs</h2>
+
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-content">
+                    <span class="upload-icon">📂</span>
+                    <p>Drag & Drop your files here</p>
+                    <button class="btn-primary" onclick="document.getElementById('file-input').click()">Choose
+                        Files</button>
+                    <input type="file" id="file-input" multiple accept=".pdf" hidden>
+                </div>
+            </div>
+
+            <div id="file-list" class="file-list"></div>
+
+            <!-- Signature Pad Area (Hidden by default) -->
+            <div id="signature-area" class="hidden">
+                <p style="margin-bottom: 0.5rem;">Sign below:</p>
+                <canvas id="signature-pad" width="600" height="200"
+                    style="border: 1px solid #ccc; background: white; border-radius: 8px;"></canvas>
+                <button onclick="clearSignature()"
+                    style="display:block; margin-top:0.5rem; background:none; border:1px solid #ccc; color:white; padding:5px 10px; cursor:pointer;">Clear</button>
+            </div>
+
+            <div class="actions">
+                <button id="action-btn" class="btn-action" disabled>Merge Files</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 PDF-Zero. Runs locally in your browser.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
